@@ -1,28 +1,58 @@
 import React, { useState } from "react";
-import employeesData from "./data";
-import EmployeeTable from "./components/EmployeeTable";
-import BillForm from "./components/BillForm";
+import BillForm from "./components/BillForm.jsx";
+import SanctionPage from "./components/SanctionPage.jsx";
 
 function App() {
-  const [bill, setBill] = useState(null);
+  const [page, setPage] = useState("billForm");
 
-  const handleCreateBill = (billInfo) => {
-    setBill(billInfo);
-    alert(`Bill Created: ${billInfo.billNo} on ${billInfo.billDate}`);
-  };
+  const buttonStyle = (isActive) => ({
+    padding: "10px 20px",
+    marginRight: "10px",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+    fontWeight: "bold",
+    transition: "background-color 0.3s",
+    backgroundColor: isActive ? "#007bff" : "#e9ecef",
+    color: isActive ? "white" : "#495057",
+  });
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Salary Bill System</h2>
-      <EmployeeTable employees={employeesData} />
-      <BillForm onCreate={handleCreateBill} />
-      {bill && (
-        <div style={{ marginTop: "20px" }}>
-          <h3>Bill Created!</h3>
-          <p>Bill No: {bill.billNo}</p>
-          <p>Bill Date: {bill.billDate}</p>
-        </div>
-      )}
+    <div
+      style={{
+        padding: "40px",
+        fontFamily: "Arial, sans-serif",
+        maxWidth: "1200px",
+        margin: "0 auto",
+      }}
+    >
+      <h1
+        style={{
+          fontSize: "2.5em",
+          marginBottom: "30px",
+          color: "#343a40",
+          borderBottom: "2px solid #007bff",
+          paddingBottom: "10px",
+        }}
+      >
+        Salary Bill System
+      </h1>
+      <div style={{ marginBottom: "30px" }}>
+        <button
+          onClick={() => setPage("billForm")}
+          style={buttonStyle(page === "billForm")}
+        >
+          Employee Table
+        </button>
+        <button
+          onClick={() => setPage("billTable")}
+          style={buttonStyle(page === "billTable")}
+        >
+          Bills & DV
+        </button>
+      </div>
+      {page === "billForm" && <BillForm />}
+      {page === "billTable" && <SanctionPage />}
     </div>
   );
 }
